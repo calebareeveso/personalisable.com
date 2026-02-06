@@ -1,16 +1,39 @@
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
-import { redirect } from "next/navigation";
+// import { redirect } from "next/navigation";
 import { AddSiteModal } from "@/components/add-site-modal";
 import { LogoutButton } from "@/components/logout-button";
 import Link from "next/link";
+import { Navbar } from "./components/landing/navbar";
+// import { Hero } from "@/components/landing/hero";
+import { Features } from "./components/landing/features";
+import { HowItWorks } from "./components/landing/how-it-works";
+import { Demo } from "./components/landing/demo";
+import { UseCases } from "./components/landing/use-cases";
+// import { Pricing } from "./components/landing/pricing";
+import { Footer } from "./components/landing/footer";
+import { Hero } from "./components/landing/hero";
 
 // ── Async content wrapped in Suspense ──────────────────────────
 async function DashboardContent() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
 
-  if (!data?.claims) redirect("/auth/login");
+  if (!data?.claims)
+    return (
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <main>
+          <Hero />
+          <Features />
+          <HowItWorks />
+          <Demo />
+          <UseCases />
+          {/* <Pricing /> */}
+        </main>
+        <Footer />
+      </div>
+    );
 
   const { data: sites } = await supabase
     .from("sites")
